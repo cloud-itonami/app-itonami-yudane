@@ -1,0 +1,76 @@
+{
+  "ontologyRid": "ri.ontology.itonami.ontology.app-itonami-yudane",
+  "ontologyApiName": "app-itonami-yudane",
+  "sdkSha256": "7d1d72bcbab80588de73a125b76277f9cc7ccb5686ce064bb4bd42212e71f541",
+  "fileCount": 17,
+  "files": [
+    {
+      "path": "OntologyMetadata.ts",
+      "sha256": "43bebc3b86d0b5a6f6f0abb91b028a402a975c3e4bfacfa51427b486dcfb042c"
+    },
+    {
+      "path": "index.ts",
+      "sha256": "df8b3247a2549d15be3aa3993d9893bcb6332061eb70e90a3753ebcd38ab4e17"
+    },
+    {
+      "path": "ontology/actions.ts",
+      "sha256": "6b84e10c6966e1b49955c20fa755fa3f4e7500fac860b9e5f47d0a3404e023ce"
+    },
+    {
+      "path": "ontology/actions/appendIntentionTx.ts",
+      "sha256": "486b109499a7309af981001332e426e800fc563d2fb2020fe95264813e202770"
+    },
+    {
+      "path": "ontology/actions/computeIntentClassAggregate.ts",
+      "sha256": "80bc163b36eb6decfb8ba98fdd4965aa9b6d4770061299492d2ea26b7aa42e05"
+    },
+    {
+      "path": "ontology/actions/prepareMioIntentionClaim.ts",
+      "sha256": "84e138c89076eedf4888ad51adf57fdcf2958b2159f97a99749efa0578ea118c"
+    },
+    {
+      "path": "ontology/actions/recordIntentionOffer.ts",
+      "sha256": "27d018a1c9747a4b831e45743d1ee4cc97826e1a228684b56d416f37b87b0572"
+    },
+    {
+      "path": "ontology/actions/recordYudaneVerification.ts",
+      "sha256": "368c6813a259784c5202624052ccab3cf42d544dc463c2104519cff1def376da"
+    },
+    {
+      "path": "ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "ontology/interfaces.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "ontology/objects.ts",
+      "sha256": "77471795f62d271c35e8f3032638181e99e853783a4cfee95bdc8c970f8551fe"
+    },
+    {
+      "path": "ontology/objects/IntentClassAggregate.ts",
+      "sha256": "1c01e8e462b631d41e9d2af877bb13cd2ccb35a5759aa953323f2398d29ec07f"
+    },
+    {
+      "path": "ontology/objects/IntentionLedgerTx.ts",
+      "sha256": "1c12a2fc59c549998de0c2e3804362bd4c89cb9bb9093e96d34abdaed4ac7694"
+    },
+    {
+      "path": "ontology/objects/IntentionOffer.ts",
+      "sha256": "f66c7033955401871bdb2e1992755a365686390c2c428971670ccf89415d79ed"
+    },
+    {
+      "path": "ontology/objects/MioIntentionClaim.ts",
+      "sha256": "ce3efa3928d823c37e8ee224a83c429875d61a6dfe1d7790ecebedad7afd0107"
+    },
+    {
+      "path": "ontology/objects/YudaneBuildVerification.ts",
+      "sha256": "83c04168c5bab7f6a81754c83528b6103ccc1a4f9fb84b84c570bb1560dadad7"
+    },
+    {
+      "path": "ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

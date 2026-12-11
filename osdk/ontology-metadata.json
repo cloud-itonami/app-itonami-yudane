@@ -1,0 +1,2591 @@
+{
+  "interfaceTypes": {},
+  "sharedPropertyTypes": {},
+  "objectTypes": {
+    "IntentionOffer": {
+      "objectType": {
+        "apiName": "IntentionOffer",
+        "displayName": "Intention Offer",
+        "pluralDisplayName": "",
+        "primaryKey": "offerId",
+        "titleProperty": "name",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "offerId": {
+            "displayName": "OfferId",
+            "rid": "ri.IntentionOffer.offerId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "aggregateId": {
+            "displayName": "AggregateId",
+            "rid": "ri.IntentionOffer.aggregateId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "name": {
+            "displayName": "Name",
+            "rid": "ri.IntentionOffer.name",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "intentClass": {
+            "displayName": "IntentClass",
+            "rid": "ri.IntentionOffer.intentClass",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cohortSize": {
+            "displayName": "CohortSize",
+            "rid": "ri.IntentionOffer.cohortSize",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "capabilityRef": {
+            "displayName": "CapabilityRef",
+            "rid": "ri.IntentionOffer.capabilityRef",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "capExpiryH": {
+            "displayName": "CapExpiryH",
+            "rid": "ri.IntentionOffer.capExpiryH",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "reciprocal": {
+            "displayName": "Reciprocal",
+            "rid": "ri.IntentionOffer.reciprocal",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "rawFlexKwh": {
+            "displayName": "RawFlexKwh",
+            "rid": "ri.IntentionOffer.rawFlexKwh",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "effectiveFlexKwh": {
+            "displayName": "EffectiveFlexKwh",
+            "rid": "ri.IntentionOffer.effectiveFlexKwh",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "verdict": {
+            "displayName": "Verdict",
+            "rid": "ri.IntentionOffer.verdict",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "route": {
+            "displayName": "Route",
+            "rid": "ri.IntentionOffer.route",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bestUse": {
+            "displayName": "BestUse",
+            "rid": "ri.IntentionOffer.bestUse",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourcing": {
+            "displayName": "Sourcing",
+            "rid": "ri.IntentionOffer.sourcing",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "source": {
+            "displayName": "Source",
+            "rid": "ri.IntentionOffer.source",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "note": {
+            "displayName": "Note",
+            "rid": "ri.IntentionOffer.note",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.IntentionOffer.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.IntentionOffer.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.IntentionOffer.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.IntentionOffer.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.IntentionOffer.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recordedAt": {
+            "displayName": "RecordedAt",
+            "rid": "ri.IntentionOffer.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.IntentionOffer",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.IntentClassAggregate.class-aggregate-offers.IntentionOffer",
+          "status": "ACTIVE",
+          "apiName": "classAggregate",
+          "displayName": "ClassAggregate",
+          "objectTypeApiName": "IntentClassAggregate",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "aggregateId"
+        },
+        {
+          "linkTypeRid": "ri.IntentionOffer.offer-ledger-txs.IntentionLedgerTx",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "ledgerTxs",
+          "displayName": "LedgerTxs",
+          "objectTypeApiName": "IntentionLedgerTx"
+        },
+        {
+          "linkTypeRid": "ri.IntentionOffer.offer-mio-claims.MioIntentionClaim",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "mioClaims",
+          "displayName": "MioClaims",
+          "objectTypeApiName": "MioIntentionClaim"
+        }
+      ]
+    },
+    "IntentClassAggregate": {
+      "objectType": {
+        "apiName": "IntentClassAggregate",
+        "displayName": "Intent Class Aggregate",
+        "pluralDisplayName": "",
+        "primaryKey": "aggregateId",
+        "titleProperty": "intentClass",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "aggregateId": {
+            "displayName": "AggregateId",
+            "rid": "ri.IntentClassAggregate.aggregateId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "intentClass": {
+            "displayName": "IntentClass",
+            "rid": "ri.IntentClassAggregate.intentClass",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "bestUse": {
+            "displayName": "BestUse",
+            "rid": "ri.IntentClassAggregate.bestUse",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "offerCount": {
+            "displayName": "OfferCount",
+            "rid": "ri.IntentClassAggregate.offerCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "consentedCount": {
+            "displayName": "ConsentedCount",
+            "rid": "ri.IntentClassAggregate.consentedCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "refusedCount": {
+            "displayName": "RefusedCount",
+            "rid": "ri.IntentClassAggregate.refusedCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "consentedFlexKwh": {
+            "displayName": "ConsentedFlexKwh",
+            "rid": "ri.IntentClassAggregate.consentedFlexKwh",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "targetOfferCount": {
+            "displayName": "TargetOfferCount",
+            "rid": "ri.IntentClassAggregate.targetOfferCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "coverageGap": {
+            "displayName": "CoverageGap",
+            "rid": "ri.IntentClassAggregate.coverageGap",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.IntentClassAggregate.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.IntentClassAggregate.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.IntentClassAggregate.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.IntentClassAggregate.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.IntentClassAggregate.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "computedAt": {
+            "displayName": "ComputedAt",
+            "rid": "ri.IntentClassAggregate.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.IntentClassAggregate",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.IntentClassAggregate.class-aggregate-offers.IntentionOffer",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "offers",
+          "displayName": "Offers",
+          "objectTypeApiName": "IntentionOffer"
+        }
+      ]
+    },
+    "IntentionLedgerTx": {
+      "objectType": {
+        "apiName": "IntentionLedgerTx",
+        "displayName": "Intention Ledger Tx",
+        "pluralDisplayName": "",
+        "primaryKey": "txId",
+        "titleProperty": "txCid",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "txId": {
+            "displayName": "TxId",
+            "rid": "ri.IntentionLedgerTx.txId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "offerId": {
+            "displayName": "OfferId",
+            "rid": "ri.IntentionLedgerTx.offerId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "asOf": {
+            "displayName": "AsOf",
+            "rid": "ri.IntentionLedgerTx.asOf",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "prevCid": {
+            "displayName": "PrevCid",
+            "rid": "ri.IntentionLedgerTx.prevCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "txCid": {
+            "displayName": "TxCid",
+            "rid": "ri.IntentionLedgerTx.txCid",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "datomCount": {
+            "displayName": "DatomCount",
+            "rid": "ri.IntentionLedgerTx.datomCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "datomsJson": {
+            "displayName": "DatomsJson",
+            "rid": "ri.IntentionLedgerTx.datomsJson",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "derivedFlag": {
+            "displayName": "DerivedFlag",
+            "rid": "ri.IntentionLedgerTx.derivedFlag",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "sourcing": {
+            "displayName": "Sourcing",
+            "rid": "ri.IntentionLedgerTx.sourcing",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.IntentionLedgerTx.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.IntentionLedgerTx.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.IntentionLedgerTx.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.IntentionLedgerTx.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.IntentionLedgerTx.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "appendedAt": {
+            "displayName": "AppendedAt",
+            "rid": "ri.IntentionLedgerTx.appendedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.IntentionLedgerTx",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.IntentionOffer.offer-ledger-txs.IntentionLedgerTx",
+          "status": "ACTIVE",
+          "apiName": "offer",
+          "displayName": "Offer",
+          "objectTypeApiName": "IntentionOffer",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "offerId"
+        }
+      ]
+    },
+    "MioIntentionClaim": {
+      "objectType": {
+        "apiName": "MioIntentionClaim",
+        "displayName": "Mio Intention Claim",
+        "pluralDisplayName": "",
+        "primaryKey": "claimId",
+        "titleProperty": "name",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "claimId": {
+            "displayName": "ClaimId",
+            "rid": "ri.MioIntentionClaim.claimId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "offerId": {
+            "displayName": "OfferId",
+            "rid": "ri.MioIntentionClaim.offerId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "name": {
+            "displayName": "Name",
+            "rid": "ri.MioIntentionClaim.name",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "flowClass": {
+            "displayName": "FlowClass",
+            "rid": "ri.MioIntentionClaim.flowClass",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sourceActor": {
+            "displayName": "SourceActor",
+            "rid": "ri.MioIntentionClaim.sourceActor",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "offerVerdict": {
+            "displayName": "OfferVerdict",
+            "rid": "ri.MioIntentionClaim.offerVerdict",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cohortSize": {
+            "displayName": "CohortSize",
+            "rid": "ri.MioIntentionClaim.cohortSize",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "orderDeltaKwh": {
+            "displayName": "OrderDeltaKwh",
+            "rid": "ri.MioIntentionClaim.orderDeltaKwh",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "baselineMethod": {
+            "displayName": "BaselineMethod",
+            "rid": "ri.MioIntentionClaim.baselineMethod",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "additionality": {
+            "displayName": "Additionality",
+            "rid": "ri.MioIntentionClaim.additionality",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "measurementSource": {
+            "displayName": "MeasurementSource",
+            "rid": "ri.MioIntentionClaim.measurementSource",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "doubleCountKey": {
+            "displayName": "DoubleCountKey",
+            "rid": "ri.MioIntentionClaim.doubleCountKey",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "leakage": {
+            "displayName": "Leakage",
+            "rid": "ri.MioIntentionClaim.leakage",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "double"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.MioIntentionClaim.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.MioIntentionClaim.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.MioIntentionClaim.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.MioIntentionClaim.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.MioIntentionClaim.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "preparedAt": {
+            "displayName": "PreparedAt",
+            "rid": "ri.MioIntentionClaim.preparedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.MioIntentionClaim",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.IntentionOffer.offer-mio-claims.MioIntentionClaim",
+          "status": "ACTIVE",
+          "apiName": "offer",
+          "displayName": "Offer",
+          "objectTypeApiName": "IntentionOffer",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "offerId"
+        }
+      ]
+    },
+    "YudaneBuildVerification": {
+      "objectType": {
+        "apiName": "YudaneBuildVerification",
+        "displayName": "Yudane Build Verification",
+        "pluralDisplayName": "",
+        "primaryKey": "verificationId",
+        "titleProperty": "packageId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "verificationId": {
+            "displayName": "VerificationId",
+            "rid": "ri.YudaneBuildVerification.verificationId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "packageId": {
+            "displayName": "PackageId",
+            "rid": "ri.YudaneBuildVerification.packageId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "version": {
+            "displayName": "Version",
+            "rid": "ri.YudaneBuildVerification.version",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "executionPlane": {
+            "displayName": "ExecutionPlane",
+            "rid": "ri.YudaneBuildVerification.executionPlane",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sdkSha256": {
+            "displayName": "SdkSha256",
+            "rid": "ri.YudaneBuildVerification.sdkSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "runtimePinSha256": {
+            "displayName": "RuntimePinSha256",
+            "rid": "ri.YudaneBuildVerification.runtimePinSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentCssSha256": {
+            "displayName": "ConsentCssSha256",
+            "rid": "ri.YudaneBuildVerification.consentCssSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cljsTextPinSha256": {
+            "displayName": "CljsTextPinSha256",
+            "rid": "ri.YudaneBuildVerification.cljsTextPinSha256",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "cljkSuitesPassed": {
+            "displayName": "CljkSuitesPassed",
+            "rid": "ri.YudaneBuildVerification.cljkSuitesPassed",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "zeroShellAndMjsVerified": {
+            "displayName": "ZeroShellAndMjsVerified",
+            "rid": "ri.YudaneBuildVerification.zeroShellAndMjsVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "egressPermitted": {
+            "displayName": "EgressPermitted",
+            "rid": "ri.YudaneBuildVerification.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "noServerKeyVerified": {
+            "displayName": "NoServerKeyVerified",
+            "rid": "ri.YudaneBuildVerification.noServerKeyVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "dryRunVerified": {
+            "displayName": "DryRunVerified",
+            "rid": "ri.YudaneBuildVerification.dryRunVerified",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "executionMode": {
+            "displayName": "ExecutionMode",
+            "rid": "ri.YudaneBuildVerification.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "validationDigest": {
+            "displayName": "ValidationDigest",
+            "rid": "ri.YudaneBuildVerification.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.YudaneBuildVerification.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "verifiedAt": {
+            "displayName": "VerifiedAt",
+            "rid": "ri.YudaneBuildVerification.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.YudaneBuildVerification",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": []
+    }
+  },
+  "queryTypes": {},
+  "actionTypes": {
+    "record-intention-offer": {
+      "rid": "ri.action.record-intention-offer",
+      "apiName": "record-intention-offer",
+      "displayName": "Record Intention Offer",
+      "description": "Record an aggregate, content-free cohort intention offer and enforce Yudane consent/k-anonymity/reciprocity gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).",
+      "parameters": {
+        "offerId": {
+          "displayName": "OfferId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "aggregateId": {
+          "displayName": "AggregateId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "intentClass": {
+          "displayName": "IntentClass",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "presence-shift",
+                    "value": "presence-shift"
+                  },
+                  {
+                    "displayName": "defer-flexible",
+                    "value": "defer-flexible"
+                  },
+                  {
+                    "displayName": "schedule-known",
+                    "value": "schedule-known"
+                  },
+                  {
+                    "displayName": "seasonal-prep",
+                    "value": "seasonal-prep"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "cohortSize": {
+          "displayName": "CohortSize",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "capabilityRef": {
+          "displayName": "CapabilityRef",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "capExpiryH": {
+          "displayName": "CapExpiryH",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "reciprocal": {
+          "displayName": "Reciprocal",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "rawFlexKwh": {
+          "displayName": "RawFlexKwh",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "effectiveFlexKwh": {
+          "displayName": "EffectiveFlexKwh",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "verdict": {
+          "displayName": "Verdict",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "consented",
+                    "value": "consented"
+                  },
+                  {
+                    "displayName": "refused-no-capability",
+                    "value": "refused-no-capability"
+                  },
+                  {
+                    "displayName": "refused-expired",
+                    "value": "refused-expired"
+                  },
+                  {
+                    "displayName": "refused-not-reciprocal",
+                    "value": "refused-not-reciprocal"
+                  },
+                  {
+                    "displayName": "refused-below-k-anon",
+                    "value": "refused-below-k-anon"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "route": {
+          "displayName": "Route",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "flex-offer",
+                    "value": "flex-offer"
+                  },
+                  {
+                    "displayName": "refused",
+                    "value": "refused"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "bestUse": {
+          "displayName": "BestUse",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "flexibility",
+                    "value": "flexibility"
+                  },
+                  {
+                    "displayName": "peak-shave",
+                    "value": "peak-shave"
+                  },
+                  {
+                    "displayName": "renewable-absorb",
+                    "value": "renewable-absorb"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sourcing": {
+          "displayName": "Sourcing",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "representative",
+                    "value": "representative"
+                  },
+                  {
+                    "displayName": "authoritative",
+                    "value": "authoritative"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "source": {
+          "displayName": "Source",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "note": {
+          "displayName": "Note",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recordedAt": {
+          "displayName": "RecordedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "IntentionOffer"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "compute-intent-class-aggregate": {
+      "rid": "ri.action.compute-intent-class-aggregate",
+      "apiName": "compute-intent-class-aggregate",
+      "displayName": "Compute Intent Class Aggregate",
+      "description": "Compute aggregate-only intention-class flexibility totals and coverage gaps (G2 content-free, zero per-person profiles).",
+      "parameters": {
+        "aggregateId": {
+          "displayName": "AggregateId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "intentClass": {
+          "displayName": "IntentClass",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "presence-shift",
+                    "value": "presence-shift"
+                  },
+                  {
+                    "displayName": "defer-flexible",
+                    "value": "defer-flexible"
+                  },
+                  {
+                    "displayName": "schedule-known",
+                    "value": "schedule-known"
+                  },
+                  {
+                    "displayName": "seasonal-prep",
+                    "value": "seasonal-prep"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "bestUse": {
+          "displayName": "BestUse",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "flexibility",
+                    "value": "flexibility"
+                  },
+                  {
+                    "displayName": "peak-shave",
+                    "value": "peak-shave"
+                  },
+                  {
+                    "displayName": "renewable-absorb",
+                    "value": "renewable-absorb"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "offerCount": {
+          "displayName": "OfferCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "consentedCount": {
+          "displayName": "ConsentedCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "refusedCount": {
+          "displayName": "RefusedCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "consentedFlexKwh": {
+          "displayName": "ConsentedFlexKwh",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "targetOfferCount": {
+          "displayName": "TargetOfferCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "coverageGap": {
+          "displayName": "CoverageGap",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "computedAt": {
+          "displayName": "ComputedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "IntentClassAggregate"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "append-intention-tx": {
+      "rid": "ri.action.append-intention-tx",
+      "apiName": "append-intention-tx",
+      "displayName": "Append Intention Tx",
+      "description": "Append a content-free, content-addressed SHA-256 chained Kotoba EAVT Datom transaction to the intention ledger (G5).",
+      "parameters": {
+        "txId": {
+          "displayName": "TxId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "offerId": {
+          "displayName": "OfferId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "asOf": {
+          "displayName": "AsOf",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "prevCid": {
+          "displayName": "PrevCid",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "txCid": {
+          "displayName": "TxCid",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "datomCount": {
+          "displayName": "DatomCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "datomsJson": {
+          "displayName": "DatomsJson",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "derivedFlag": {
+          "displayName": "DerivedFlag",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "sourcing": {
+          "displayName": "Sourcing",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "representative",
+                    "value": "representative"
+                  },
+                  {
+                    "displayName": "authoritative",
+                    "value": "authoritative"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "appendedAt": {
+          "displayName": "AppendedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "IntentionLedgerTx"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "prepare-mio-intention-claim": {
+      "rid": "ri.action.prepare-mio-intention-claim",
+      "apiName": "prepare-mio-intention-claim",
+      "displayName": "Prepare Mio Intention Claim",
+      "description": "Prepare a consent-bound, content-free mio flow-improvement claim from a CONSENTED aggregate intention offer only (G1/G2/G3/G4, R1 seam).",
+      "parameters": {
+        "claimId": {
+          "displayName": "ClaimId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "offerId": {
+          "displayName": "OfferId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "name": {
+          "displayName": "Name",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "flowClass": {
+          "displayName": "FlowClass",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "intention",
+                    "value": "intention"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sourceActor": {
+          "displayName": "SourceActor",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "offerVerdict": {
+          "displayName": "OfferVerdict",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "consented",
+                    "value": "consented"
+                  },
+                  {
+                    "displayName": "refused-no-capability",
+                    "value": "refused-no-capability"
+                  },
+                  {
+                    "displayName": "refused-expired",
+                    "value": "refused-expired"
+                  },
+                  {
+                    "displayName": "refused-not-reciprocal",
+                    "value": "refused-not-reciprocal"
+                  },
+                  {
+                    "displayName": "refused-below-k-anon",
+                    "value": "refused-below-k-anon"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "cohortSize": {
+          "displayName": "CohortSize",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "orderDeltaKwh": {
+          "displayName": "OrderDeltaKwh",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "baselineMethod": {
+          "displayName": "BaselineMethod",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "additionality": {
+          "displayName": "Additionality",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "measurementSource": {
+          "displayName": "MeasurementSource",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "signed-meter",
+                    "value": "signed-meter"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "doubleCountKey": {
+          "displayName": "DoubleCountKey",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "leakage": {
+          "displayName": "Leakage",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "double"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "preparedAt": {
+          "displayName": "PreparedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "MioIntentionClaim"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "record-yudane-verification": {
+      "rid": "ri.action.record-yudane-verification",
+      "apiName": "record-yudane-verification",
+      "displayName": "Record Yudane Verification",
+      "description": "Record deterministic OSDK SHA-256, vendor pin integrity, zero-.sh/.mjs hygiene, and G7 local-only verification.",
+      "parameters": {
+        "verificationId": {
+          "displayName": "VerificationId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "packageId": {
+          "displayName": "PackageId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "version": {
+          "displayName": "Version",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "executionPlane": {
+          "displayName": "ExecutionPlane",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "awai-vm-linux",
+                    "value": "awai-vm-linux"
+                  },
+                  {
+                    "displayName": "local-node24",
+                    "value": "local-node24"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "sdkSha256": {
+          "displayName": "SdkSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "runtimePinSha256": {
+          "displayName": "RuntimePinSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentCssSha256": {
+          "displayName": "ConsentCssSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "cljsTextPinSha256": {
+          "displayName": "CljsTextPinSha256",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "cljkSuitesPassed": {
+          "displayName": "CljkSuitesPassed",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "zeroShellAndMjsVerified": {
+          "displayName": "ZeroShellAndMjsVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "displayName": "EgressPermitted",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "noServerKeyVerified": {
+          "displayName": "NoServerKeyVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "dryRunVerified": {
+          "displayName": "DryRunVerified",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "executionMode": {
+          "displayName": "ExecutionMode",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "validationDigest": {
+          "displayName": "ValidationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "validated",
+                    "value": "validated"
+                  },
+                  {
+                    "displayName": "planned",
+                    "value": "planned"
+                  },
+                  {
+                    "displayName": "verified",
+                    "value": "verified"
+                  },
+                  {
+                    "displayName": "rejected",
+                    "value": "rejected"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "verifiedAt": {
+          "displayName": "VerifiedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "YudaneBuildVerification"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "ontology": {
+    "apiName": "app-itonami-yudane",
+    "rid": "ri.ontology.itonami.ontology.app-itonami-yudane",
+    "displayName": "Itonami Yudane Human Intention Energy Engine Ontology",
+    "description": "Palantir Foundry OSDK ontology for cloud-itonami/app-itonami-yudane Human Intention Energy Engine: consent-bound, content-free, k-anonymous cohort intention translation, content-addressed Kotoba EAVT ledger transactions, mio flow-improvement claims, and G1-G7 fail-closed governance."
+  },
+  "valueTypes": {}
+}

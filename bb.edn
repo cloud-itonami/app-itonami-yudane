@@ -1,1 +1,3 @@
-{:paths ["src" "test" "resources"] :tasks {:test {:task (shell "./run_tests.sh")}}}
+{:paths ["src" "test" "resources"]
+ :tasks {:test {:doc "Run yudane standalone tests"
+                :task (shell "node" "scripts/run-tests.mts" "--runner" "bb-staged")}}}
