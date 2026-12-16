@@ -1,0 +1,127 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-yudane
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.yudaneintentionenergy.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-yudane")
+  (:iri-base "https://itonami.cloud/ns/yudane-intention-energy#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :yudane-intention-energy/IntentionOffer
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yudane-intention-energy/offerId)
+    (:required [:yudane-intention-energy/offerId :yudane-intention-energy/aggregateId :yudane-intention-energy/name :yudane-intention-energy/intentClass :yudane-intention-energy/cohortSize :yudane-intention-energy/capabilityRef :yudane-intention-energy/capExpiryH :yudane-intention-energy/claimId :yudane-intention-energy/verificationId])
+    (:invariant "No intention data may enter the yudane membrane without a valid, unrevoked, unexpired MioIntentionClaim.")
+    (:meaning "Gatekeeper"))
+
+  (class :yudane-intention-energy/IntentClassAggregate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yudane-intention-energy/aggregateId)
+    (:required [:yudane-intention-energy/aggregateId :yudane-intention-energy/intentClassName :yudane-intention-energy/cohortCount :yudane-intention-energy/kAnonymityFloor :yudane-intention-energy/totalFlexKwh :yudane-intention-energy/reciprocityRate :yudane-intention-energy/lastUpdated :yudane-intention-energy/txId])
+    (:invariant "Any IntentClassAggregate with cohortCount < 5 must be refused; no individual may be identifiable from aggregate output.")
+    (:meaning "PrivacyGuard"))
+
+  (class :yudane-intention-energy/MioIntentionClaim
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yudane-intention-energy/claimId)
+    (:required [:yudane-intention-energy/claimId :yudane-intention-energy/memberRef :yudane-intention-energy/scope :yudane-intention-energy/issuedAt :yudane-intention-energy/expiresAt :yudane-intention-energy/revoked :yudane-intention-energy/revokedAt])
+    (:invariant "Only an intent class label and an aggregate cohort signal may cross the membrane; no per-person field exists by construction.")
+    (:meaning "DataBoundary"))
+
+  (class :yudane-intention-energy/IntentionLedgerTx
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yudane-intention-energy/txId)
+    (:required [:yudane-intention-energy/txId :yudane-intention-energy/claimId :yudane-intention-energy/aggregateId :yudane-intention-energy/txType :yudane-intention-energy/payloadDigest :yudane-intention-energy/signedAt :yudane-intention-energy/immutable])
+    (:invariant "The degeneration series (gojinumi → tonarigumi → Stasi → social-credit) must be structurally unrepresentable; no denunciation or per-person")
+    (:meaning "StructuralSafety"))
+
+  (class :yudane-intention-energy/YudaneBuildVerification
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yudane-intention-energy/verificationId)
+    (:required [:yudane-intention-energy/verificationId :yudane-intention-energy/buildDigest :yudane-intention-energy/consentCheckPassed :yudane-intention-energy/contentFreeCheckPassed :yudane-intention-energy/kAnonymityCheckPassed :yudane-intention-energy/degenerationCheckPassed :yudane-intention-energy/verdict])
+    (:invariant "Visibility of intention energy variables must be symmetric and reciprocal; asymmetric one-way visibility is forbidden.")
+    (:meaning "SymmetryEnforcer"))
+
+  (relation :yudane-intention-energy/aggregateOffers
+    (:from :yudane-intention-energy/IntentClassAggregate)
+    (:to :yudane-intention-energy/IntentionOffer)
+    (:foreign-key :yudane-intention-energy/aggregateId))
+
+  (relation :yudane-intention-energy/claimAuthorizesOffer
+    (:from :yudane-intention-energy/MioIntentionClaim)
+    (:to :yudane-intention-energy/IntentionOffer)
+    (:foreign-key :yudane-intention-energy/claimId))
+
+  (relation :yudane-intention-energy/claimRecordsTx
+    (:from :yudane-intention-energy/MioIntentionClaim)
+    (:to :yudane-intention-energy/IntentionLedgerTx)
+    (:foreign-key :yudane-intention-energy/claimId))
+
+  (relation :yudane-intention-energy/txAffectsAggregate
+    (:from :yudane-intention-energy/IntentionLedgerTx)
+    (:to :yudane-intention-energy/IntentClassAggregate)
+    (:foreign-key :yudane-intention-energy/txId))
+
+  (relation :yudane-intention-energy/verificationCoversOffer
+    (:from :yudane-intention-energy/YudaneBuildVerification)
+    (:to :yudane-intention-energy/IntentionOffer)
+    (:foreign-key :yudane-intention-energy/verificationId))
+
+  (cross-relation :yudane-intention-energy/yudaneIntentionEnergyToRepositoryAnchor
+    (:from :yudane-intention-energy/IntentionOffer)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yudane-intention-energy/repositoryAnchorId))
+
+  (cross-relation :yudane-intention-energy/yudaneIntentionEnergyToCanonicalParent
+    (:from :yudane-intention-energy/IntentionOffer)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yudane-intention-energy/canonicalTargetId))
+
+  (action :yudane-intention-energy/append-intention-tx
+    (:target :yudane-intention-energy/IntentionLedgerTx)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable intention ledger transaction under a valid, unrevoked capability claim."))
+
+  (action :yudane-intention-energy/compute-intent-class-aggregate
+    (:target :yudane-intention-energy/IntentClassAggregate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recomputes the k-anonymous aggregate for an intent class, enforcing the minimum cohort floor of 5."))
+
+  (action :yudane-intention-energy/prepare-mio-intention-claim
+    (:target :yudane-intention-energy/MioIntentionClaim)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new scoped, expiring, revocable capability claim via the ibuki revocable-leash mechanism."))
+
+  (action :yudane-intention-energy/record-intention-offer
+    (:target :yudane-intention-energy/IntentionOffer)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new consent-bound intention offer linking an aggregate cohort signal to an energy variable."))
+
+  (action :yudane-intention-energy/record-yudane-verification
+    (:target :yudane-intention-energy/YudaneBuildVerification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a structural safety verification confirming consent-boundary, content-free, k-anonymity, and degeneration-series invariants."))
+
+)

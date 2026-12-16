@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IntentClassAggregate } from './IntentClassAggregate.js';
-import type { IntentionLedgerTx } from './IntentionLedgerTx.js';
 import type { MioIntentionClaim } from './MioIntentionClaim.js';
+import type { YudaneBuildVerification } from './YudaneBuildVerification.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,32 +22,30 @@ import type {
 export namespace IntentionOffer {
   export type PropertyKeys =
     | 'aggregateId'
-    | 'bestUse'
+    | 'canonicalTargetId'
     | 'capabilityRef'
     | 'capExpiryH'
+    | 'claimId'
     | 'cohortSize'
-    | 'dryRunVerified'
-    | 'effectiveFlexKwh'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
+    | 'governanceStatus'
     | 'intentClass'
     | 'name'
-    | 'note'
     | 'offerId'
-    | 'rawFlexKwh'
-    | 'reciprocal'
-    | 'recordedAt'
-    | 'route'
-    | 'source'
-    | 'sourcing'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verdict';
+    | 'verificationId';
 
   export interface Links {
-    readonly classAggregate: $SingleLinkAccessor<IntentClassAggregate>;
-    readonly ledgerTxs: IntentionLedgerTx.ObjectSet;
-    readonly mioClaims: MioIntentionClaim.ObjectSet;
+    readonly aggregate: $SingleLinkAccessor<IntentClassAggregate>;
+    readonly authorizingClaim: $SingleLinkAccessor<MioIntentionClaim>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly verifyingRecord: $SingleLinkAccessor<YudaneBuildVerification>;
   }
 
   export interface Props {
@@ -58,9 +58,9 @@ export namespace IntentionOffer {
     /**
      *   property status: active
      *
-     *   display name: 'BestUse'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bestUse: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,21 +76,21 @@ export namespace IntentionOffer {
     /**
      *   property status: active
      *
+     *   display name: 'ClaimId'
+     */
+    readonly claimId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CohortSize'
      */
     readonly cohortSize: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'CreatedAt'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveFlexKwh'
-     */
-    readonly effectiveFlexKwh: $PropType['double'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -106,6 +106,12 @@ export namespace IntentionOffer {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IntentClass'
      */
     readonly intentClass: $PropType['string'] | undefined;
@@ -118,57 +124,27 @@ export namespace IntentionOffer {
     /**
      *   property status: active
      *
-     *   display name: 'Note'
-     */
-    readonly note: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'OfferId'
      */
     readonly offerId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RawFlexKwh'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly rawFlexKwh: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Reciprocal'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reciprocal: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'UpdatedAt'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Route'
-     */
-    readonly route: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Source'
-     */
-    readonly source: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Sourcing'
-     */
-    readonly sourcing: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -178,9 +154,9 @@ export namespace IntentionOffer {
     /**
      *   property status: active
      *
-     *   display name: 'Verdict'
+     *   display name: 'VerificationId'
      */
-    readonly verdict: $PropType['string'] | undefined;
+    readonly verificationId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -211,7 +187,7 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
     strictProps: IntentionOffer.StrictProps;
     requiredProps: 'offerId';
     apiName: 'IntentionOffer';
-    description: undefined;
+    description: 'A consent-bound, scoped, expiring offer that translates a member intention class into a controllable energy variable.';
     displayName: 'Intention Offer';
     icon: {
       type: 'blueprint';
@@ -219,12 +195,18 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      classAggregate: $ObjectMetadata.Link<IntentClassAggregate, false>;
-      ledgerTxs: $ObjectMetadata.Link<IntentionLedgerTx, true>;
-      mioClaims: $ObjectMetadata.Link<MioIntentionClaim, true>;
+      aggregate: $ObjectMetadata.Link<IntentClassAggregate, false>;
+      authorizingClaim: $ObjectMetadata.Link<MioIntentionClaim, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      verifyingRecord: $ObjectMetadata.Link<YudaneBuildVerification, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'offerId';
@@ -239,9 +221,9 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BestUse'
+       *   display name: 'CanonicalTargetId'
        */
-      bestUse: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +239,21 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ClaimId'
+       */
+      claimId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CohortSize'
        */
       cohortSize: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'CreatedAt'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveFlexKwh'
-       */
-      effectiveFlexKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -287,6 +269,12 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IntentClass'
        */
       intentClass: $PropertyDef<'string', 'nullable', 'single'>;
@@ -299,57 +287,27 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Note'
-       */
-      note: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'OfferId'
        */
       offerId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RawFlexKwh'
+       *   display name: 'OntologyVerificationState'
        */
-      rawFlexKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Reciprocal'
+       *   display name: 'RepositoryAnchorId'
        */
-      reciprocal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'UpdatedAt'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Route'
-       */
-      route: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Source'
-       */
-      source: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Sourcing'
-       */
-      sourcing: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -359,13 +317,13 @@ export interface IntentionOffer extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verdict'
+       *   display name: 'VerificationId'
        */
-      verdict: $PropertyDef<'string', 'nullable', 'single'>;
+      verificationId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.IntentionOffer';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'offerId';
     type: 'object';
     visibility: undefined;
   };

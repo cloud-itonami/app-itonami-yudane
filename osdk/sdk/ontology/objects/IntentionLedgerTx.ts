@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IntentionOffer } from './IntentionOffer.js';
+import type { MioIntentionClaim } from './MioIntentionClaim.js';
+import type { IntentClassAggregate } from './IntentClassAggregate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,63 +18,53 @@ import type {
 
 export namespace IntentionLedgerTx {
   export type PropertyKeys =
-    | 'appendedAt'
-    | 'asOf'
-    | 'datomCount'
-    | 'datomsJson'
-    | 'derivedFlag'
-    | 'dryRunVerified'
+    | 'aggregateId'
+    | 'canonicalTargetId'
+    | 'claimId'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'offerId'
-    | 'prevCid'
-    | 'sourcing'
-    | 'status'
-    | 'txCid'
+    | 'governanceStatus'
+    | 'immutable'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
+    | 'signedAt'
     | 'txId'
+    | 'txType'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly offer: $SingleLinkAccessor<IntentionOffer>;
+    readonly affectedAggregates: IntentClassAggregate.ObjectSet;
+    readonly authorizingClaim: $SingleLinkAccessor<MioIntentionClaim>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AppendedAt'
+     *   display name: 'AggregateId'
      */
-    readonly appendedAt: $PropType['timestamp'] | undefined;
+    readonly aggregateId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AsOf'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly asOf: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatomCount'
+     *   display name: 'ClaimId'
      */
-    readonly datomCount: $PropType['integer'] | undefined;
+    readonly claimId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatomsJson'
+     *   display name: 'CreatedAt'
      */
-    readonly datomsJson: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DerivedFlag'
-     */
-    readonly derivedFlag: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,39 +80,57 @@ export namespace IntentionLedgerTx {
     /**
      *   property status: active
      *
-     *   display name: 'OfferId'
+     *   display name: 'GovernanceStatus'
      */
-    readonly offerId: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrevCid'
+     *   display name: 'Immutable'
      */
-    readonly prevCid: $PropType['string'] | undefined;
+    readonly immutable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sourcing'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourcing: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'PayloadDigest'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TxCid'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly txCid: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignedAt'
+     */
+    readonly signedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'TxId'
      */
     readonly txId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'TxType'
+     */
+    readonly txType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -158,18 +167,23 @@ export interface IntentionLedgerTx extends $ObjectTypeDefinition {
     strictProps: IntentionLedgerTx.StrictProps;
     requiredProps: 'txId';
     apiName: 'IntentionLedgerTx';
-    description: undefined;
-    displayName: 'Intention Ledger Tx';
+    description: 'An immutable ledger transaction recording an intention entry, modification, or revocation event.';
+    displayName: 'Intention Ledger Transaction';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      offer: $ObjectMetadata.Link<IntentionOffer, false>;
+      affectedAggregates: $ObjectMetadata.Link<IntentClassAggregate, true>;
+      authorizingClaim: $ObjectMetadata.Link<MioIntentionClaim, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'txId';
@@ -178,39 +192,27 @@ export interface IntentionLedgerTx extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AppendedAt'
+       *   display name: 'AggregateId'
        */
-      appendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      aggregateId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AsOf'
+       *   display name: 'CanonicalTargetId'
        */
-      asOf: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatomCount'
+       *   display name: 'ClaimId'
        */
-      datomCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      claimId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatomsJson'
+       *   display name: 'CreatedAt'
        */
-      datomsJson: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DerivedFlag'
-       */
-      derivedFlag: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,33 +228,39 @@ export interface IntentionLedgerTx extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OfferId'
+       *   display name: 'GovernanceStatus'
        */
-      offerId: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrevCid'
+       *   display name: 'Immutable'
        */
-      prevCid: $PropertyDef<'string', 'nullable', 'single'>;
+      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sourcing'
+       *   display name: 'OntologyVerificationState'
        */
-      sourcing: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'PayloadDigest'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TxCid'
+       *   display name: 'RepositoryAnchorId'
        */
-      txCid: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignedAt'
+       */
+      signedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -262,13 +270,25 @@ export interface IntentionLedgerTx extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'TxType'
+       */
+      txType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.IntentionLedgerTx';
     status: 'ACTIVE';
-    titleProperty: 'txCid';
+    titleProperty: 'txId';
     type: 'object';
     visibility: undefined;
   };

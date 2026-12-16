@@ -1,16 +1,13 @@
-import { defineCreateObjectAction, defineLink, defineObject } from "@osdk/maker";
 import {
-  BEST_USE_CLASSES,
-  CLAIM_FLOW_CLASSES,
-  EXECUTION_MODES,
-  EXECUTION_PLANES,
-  INTENT_CLASSES,
-  MEASUREMENT_SOURCES,
-  OFFER_ROUTES,
-  OPERATION_STATUSES,
-  SOURCING_MODES,
-  VERDICT_KINDS,
-} from "./constants.mts";
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
+  defineCreateObjectAction,
+  defineLink,
+  defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
+} from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
 const int = () => ({ type: "integer" as const });
@@ -26,14 +23,115 @@ const oneOf = (values: readonly string[]) => ({
   })),
 });
 
-// ── ObjectTypes (5) ──────────────────────────────────────────────────────────
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
+  customParameterType: "string" as const,
+  required: true,
+  allowedValues: oneOf(values),
+});
 
-export const intentionOffer = defineObject({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIntentionOffer = defineObject({
   apiName: "IntentionOffer",
   displayName: "Intention Offer",
   pluralDisplayName: "Intention Offers",
+  description: "A consent-bound, scoped, expiring offer that translates a member intention class into a controllable energy variable.",
   primaryKeyPropertyApiName: "offerId",
-  titlePropertyApiName: "name",
+  titlePropertyApiName: "offerId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     offerId: str(),
     aggregateId: str(),
@@ -42,382 +140,385 @@ export const intentionOffer = defineObject({
     cohortSize: int(),
     capabilityRef: str(),
     capExpiryH: dbl(),
-    reciprocal: bool(),
-    rawFlexKwh: dbl(),
-    effectiveFlexKwh: dbl(),
-    verdict: str(),
-    route: str(),
-    bestUse: str(),
-    sourcing: str(),
-    source: str(),
-    note: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    recordedAt: ts(),
+    claimId: str(),
+    verificationId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const intentClassAggregate = defineObject({
+export const objIntentClassAggregate = defineObject({
   apiName: "IntentClassAggregate",
   displayName: "Intent Class Aggregate",
   pluralDisplayName: "Intent Class Aggregates",
+  description: "A k-anonymous cohort aggregate of member intentions within a single intent class, enforcing the minimum cohort floor.",
   primaryKeyPropertyApiName: "aggregateId",
-  titlePropertyApiName: "intentClass",
+  titlePropertyApiName: "aggregateId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     aggregateId: str(),
-    intentClass: str(),
-    bestUse: str(),
-    offerCount: int(),
-    consentedCount: int(),
-    refusedCount: int(),
-    consentedFlexKwh: dbl(),
-    targetOfferCount: int(),
-    coverageGap: int(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    computedAt: ts(),
-  },
-});
-
-export const intentionLedgerTx = defineObject({
-  apiName: "IntentionLedgerTx",
-  displayName: "Intention Ledger Tx",
-  pluralDisplayName: "Intention Ledger Txs",
-  primaryKeyPropertyApiName: "txId",
-  titlePropertyApiName: "txCid",
-  properties: {
+    intentClassName: str(),
+    cohortCount: int(),
+    kAnonymityFloor: int(),
+    totalFlexKwh: dbl(),
+    reciprocityRate: dbl(),
+    lastUpdated: ts(),
     txId: str(),
-    offerId: str(),
-    asOf: str(),
-    prevCid: str(),
-    txCid: str(),
-    datomCount: int(),
-    datomsJson: str(),
-    derivedFlag: bool(),
-    sourcing: str(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    appendedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const mioIntentionClaim = defineObject({
+export const objMioIntentionClaim = defineObject({
   apiName: "MioIntentionClaim",
   displayName: "Mio Intention Claim",
   pluralDisplayName: "Mio Intention Claims",
+  description: "A member-signed, scoped, expiring, revocable capability claim that authorizes intention entry into the yudane membrane.",
   primaryKeyPropertyApiName: "claimId",
-  titlePropertyApiName: "name",
+  titlePropertyApiName: "claimId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     claimId: str(),
-    offerId: str(),
-    name: str(),
-    flowClass: str(),
-    sourceActor: str(),
-    offerVerdict: str(),
-    cohortSize: int(),
-    orderDeltaKwh: dbl(),
-    baselineMethod: str(),
-    additionality: dbl(),
-    measurementSource: str(),
-    doubleCountKey: str(),
-    leakage: dbl(),
-    egressPermitted: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    preparedAt: ts(),
+    memberRef: str(),
+    scope: str(),
+    issuedAt: ts(),
+    expiresAt: ts(),
+    revoked: bool(),
+    revokedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-export const yudaneBuildVerification = defineObject({
+export const objIntentionLedgerTx = defineObject({
+  apiName: "IntentionLedgerTx",
+  displayName: "Intention Ledger Transaction",
+  pluralDisplayName: "Intention Ledger Transactions",
+  description: "An immutable ledger transaction recording an intention entry, modification, or revocation event.",
+  primaryKeyPropertyApiName: "txId",
+  titlePropertyApiName: "txId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    txId: str(),
+    claimId: str(),
+    aggregateId: str(),
+    txType: str(),
+    payloadDigest: str(),
+    signedAt: ts(),
+    immutable: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objYudaneBuildVerification = defineObject({
   apiName: "YudaneBuildVerification",
   displayName: "Yudane Build Verification",
   pluralDisplayName: "Yudane Build Verifications",
+  description: "A verification record confirming that a build artifact satisfies yudane's structural safety invariants.",
   primaryKeyPropertyApiName: "verificationId",
-  titlePropertyApiName: "packageId",
+  titlePropertyApiName: "verificationId",
+  implementsInterfaces: interfaceMapping,
   properties: {
     verificationId: str(),
-    packageId: str(),
-    version: str(),
-    executionPlane: str(),
-    sdkSha256: str(),
-    runtimePinSha256: str(),
-    consentCssSha256: str(),
-    cljsTextPinSha256: str(),
-    cljkSuitesPassed: int(),
-    zeroShellAndMjsVerified: bool(),
-    egressPermitted: bool(),
-    noServerKeyVerified: bool(),
-    dryRunVerified: bool(),
-    executionMode: str(),
-    validationDigest: str(),
-    status: str(),
-    verifiedAt: ts(),
+    buildDigest: str(),
+    consentCheckPassed: bool(),
+    contentFreeCheckPassed: bool(),
+    kAnonymityCheckPassed: bool(),
+    degenerationCheckPassed: bool(),
+    verdict: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// ── LinkTypes (3) ────────────────────────────────────────────────────────────
-
-export const classAggregateOffers = defineLink({
-  apiName: "class-aggregate-offers",
-  one: { object: intentClassAggregate, metadata: { apiName: "offers" } },
-  toMany: { object: intentionOffer, metadata: { apiName: "classAggregate" } },
+export const linkAggregateOffers = defineLink({
+  apiName: "aggregateOffers",
+  one: {
+    object: objIntentClassAggregate,
+    metadata: {
+      apiName: "offers",
+      displayName: "offers",
+      pluralDisplayName: "offers",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentionOffer,
+    metadata: {
+      apiName: "aggregate",
+      displayName: "aggregate",
+      pluralDisplayName: "aggregate",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "aggregateId",
 });
 
-export const offerLedgerTxs = defineLink({
-  apiName: "offer-ledger-txs",
-  one: { object: intentionOffer, metadata: { apiName: "ledgerTxs" } },
-  toMany: { object: intentionLedgerTx, metadata: { apiName: "offer" } },
-  manyForeignKeyProperty: "offerId",
+export const linkClaimAuthorizesOffer = defineLink({
+  apiName: "claimAuthorizesOffer",
+  one: {
+    object: objMioIntentionClaim,
+    metadata: {
+      apiName: "authorizedOffers",
+      displayName: "authorizedOffers",
+      pluralDisplayName: "authorizedOffers",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentionOffer,
+    metadata: {
+      apiName: "authorizingClaim",
+      displayName: "authorizingClaim",
+      pluralDisplayName: "authorizingClaim",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "claimId",
 });
 
-export const offerMioClaims = defineLink({
-  apiName: "offer-mio-claims",
-  one: { object: intentionOffer, metadata: { apiName: "mioClaims" } },
-  toMany: { object: mioIntentionClaim, metadata: { apiName: "offer" } },
-  manyForeignKeyProperty: "offerId",
+export const linkClaimRecordsTx = defineLink({
+  apiName: "claimRecordsTx",
+  one: {
+    object: objMioIntentionClaim,
+    metadata: {
+      apiName: "transactions",
+      displayName: "transactions",
+      pluralDisplayName: "transactions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentionLedgerTx,
+    metadata: {
+      apiName: "authorizingClaim",
+      displayName: "authorizingClaim",
+      pluralDisplayName: "authorizingClaim",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "claimId",
 });
 
-// ── ActionTypes (5) ──────────────────────────────────────────────────────────
+export const linkTxAffectsAggregate = defineLink({
+  apiName: "txAffectsAggregate",
+  one: {
+    object: objIntentionLedgerTx,
+    metadata: {
+      apiName: "affectedAggregates",
+      displayName: "affectedAggregates",
+      pluralDisplayName: "affectedAggregates",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentClassAggregate,
+    metadata: {
+      apiName: "affectingTx",
+      displayName: "affectingTx",
+      pluralDisplayName: "affectingTx",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "txId",
+});
 
-export const recordIntentionOffer = defineCreateObjectAction({
-  objectType: intentionOffer,
-  apiName: "record-intention-offer",
-  displayName: "Record Intention Offer",
-  description:
-    "Record an aggregate, content-free cohort intention offer and enforce Yudane consent/k-anonymity/reciprocity gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).",
-  primaryKeyOption: "userInput",
+export const linkVerificationCoversOffer = defineLink({
+  apiName: "verificationCoversOffer",
+  one: {
+    object: objYudaneBuildVerification,
+    metadata: {
+      apiName: "verifiedOffers",
+      displayName: "verifiedOffers",
+      pluralDisplayName: "verifiedOffers",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentionOffer,
+    metadata: {
+      apiName: "verifyingRecord",
+      displayName: "verifyingRecord",
+      pluralDisplayName: "verifyingRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "verificationId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yudaneIntentionEnergyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "yudaneIntentionEnergyGovernedRecords",
+      displayName: "yudaneIntentionEnergyGovernedRecords",
+      pluralDisplayName: "yudaneIntentionEnergyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentionOffer,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yudaneIntentionEnergyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yudaneIntentionEnergyDomainItems",
+      displayName: "yudaneIntentionEnergyDomainItems",
+      pluralDisplayName: "yudaneIntentionEnergyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntentionOffer,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionAppendIntentionTx = defineCreateObjectAction({
+  objectType: objIntentionLedgerTx,
+  apiName: "append-intention-tx",
+  displayName: "Append Intention Transaction",
+  description: "Appends a new immutable intention ledger transaction under a valid, unrevoked capability claim.",
+  status: "active",
   parameterConfiguration: {
-    offerId: { customParameterType: "string", required: true },
-    aggregateId: { customParameterType: "string", required: true },
-    name: { customParameterType: "string", required: true },
-    intentClass: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(INTENT_CLASSES),
-    },
-    cohortSize: { customParameterType: "integer", required: true },
-    capabilityRef: { customParameterType: "string", required: true },
-    capExpiryH: { customParameterType: "double", required: true },
-    reciprocal: { customParameterType: "boolean", required: true },
-    rawFlexKwh: { customParameterType: "double", required: true },
-    effectiveFlexKwh: { customParameterType: "double", required: true },
-    verdict: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(VERDICT_KINDS),
-    },
-    route: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OFFER_ROUTES),
-    },
-    bestUse: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(BEST_USE_CLASSES),
-    },
-    sourcing: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(SOURCING_MODES),
-    },
-    source: { customParameterType: "string", required: true },
-    note: { customParameterType: "string", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    recordedAt: { customParameterType: "timestamp", required: true },
+    txId: reqStr(),
+    claimId: reqStr(),
+    aggregateId: reqStr(),
+    txType: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const computeIntentClassAggregate = defineCreateObjectAction({
-  objectType: intentClassAggregate,
+export const actionComputeIntentClassAggregate = defineCreateObjectAction({
+  objectType: objIntentClassAggregate,
   apiName: "compute-intent-class-aggregate",
   displayName: "Compute Intent Class Aggregate",
-  description:
-    "Compute aggregate-only intention-class flexibility totals and coverage gaps (G2 content-free, zero per-person profiles).",
-  primaryKeyOption: "userInput",
+  description: "Recomputes the k-anonymous aggregate for an intent class, enforcing the minimum cohort floor of 5.",
+  status: "active",
   parameterConfiguration: {
-    aggregateId: { customParameterType: "string", required: true },
-    intentClass: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(INTENT_CLASSES),
-    },
-    bestUse: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(BEST_USE_CLASSES),
-    },
-    offerCount: { customParameterType: "integer", required: true },
-    consentedCount: { customParameterType: "integer", required: true },
-    refusedCount: { customParameterType: "integer", required: true },
-    consentedFlexKwh: { customParameterType: "double", required: true },
-    targetOfferCount: { customParameterType: "integer", required: true },
-    coverageGap: { customParameterType: "integer", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    computedAt: { customParameterType: "timestamp", required: true },
+    aggregateId: reqStr(),
+    intentClassName: reqStr(),
+    cohortCount: reqInt(),
+    kAnonymityFloor: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const appendIntentionTx = defineCreateObjectAction({
-  objectType: intentionLedgerTx,
-  apiName: "append-intention-tx",
-  displayName: "Append Intention Tx",
-  description:
-    "Append a content-free, content-addressed SHA-256 chained Kotoba EAVT Datom transaction to the intention ledger (G5).",
-  primaryKeyOption: "userInput",
-  parameterConfiguration: {
-    txId: { customParameterType: "string", required: true },
-    offerId: { customParameterType: "string", required: true },
-    asOf: { customParameterType: "string", required: true },
-    prevCid: { customParameterType: "string", required: true },
-    txCid: { customParameterType: "string", required: true },
-    datomCount: { customParameterType: "integer", required: true },
-    datomsJson: { customParameterType: "string", required: true },
-    derivedFlag: { customParameterType: "boolean", required: true },
-    sourcing: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(SOURCING_MODES),
-    },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    appendedAt: { customParameterType: "timestamp", required: true },
-  },
-});
-
-export const prepareMioIntentionClaim = defineCreateObjectAction({
-  objectType: mioIntentionClaim,
+export const actionPrepareMioIntentionClaim = defineCreateObjectAction({
+  objectType: objMioIntentionClaim,
   apiName: "prepare-mio-intention-claim",
   displayName: "Prepare Mio Intention Claim",
-  description:
-    "Prepare a consent-bound, content-free mio flow-improvement claim from a CONSENTED aggregate intention offer only (G1/G2/G3/G4, R1 seam).",
-  primaryKeyOption: "userInput",
+  description: "Issues a new scoped, expiring, revocable capability claim via the ibuki revocable-leash mechanism.",
+  status: "active",
   parameterConfiguration: {
-    claimId: { customParameterType: "string", required: true },
-    offerId: { customParameterType: "string", required: true },
-    name: { customParameterType: "string", required: true },
-    flowClass: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(CLAIM_FLOW_CLASSES),
-    },
-    sourceActor: { customParameterType: "string", required: true },
-    offerVerdict: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(VERDICT_KINDS),
-    },
-    cohortSize: { customParameterType: "integer", required: true },
-    orderDeltaKwh: { customParameterType: "double", required: true },
-    baselineMethod: { customParameterType: "string", required: true },
-    additionality: { customParameterType: "double", required: true },
-    measurementSource: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(MEASUREMENT_SOURCES),
-    },
-    doubleCountKey: { customParameterType: "string", required: true },
-    leakage: { customParameterType: "double", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    preparedAt: { customParameterType: "timestamp", required: true },
+    claimId: reqStr(),
+    memberRef: reqStr(),
+    scope: reqStr(),
+    issuedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-export const recordYudaneVerification = defineCreateObjectAction({
-  objectType: yudaneBuildVerification,
+export const actionRecordIntentionOffer = defineCreateObjectAction({
+  objectType: objIntentionOffer,
+  apiName: "record-intention-offer",
+  displayName: "Record Intention Offer",
+  description: "Records a new consent-bound intention offer linking an aggregate cohort signal to an energy variable.",
+  status: "active",
+  parameterConfiguration: {
+    offerId: reqStr(),
+    aggregateId: reqStr(),
+    name: reqStr(),
+    intentClass: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRecordYudaneVerification = defineCreateObjectAction({
+  objectType: objYudaneBuildVerification,
   apiName: "record-yudane-verification",
   displayName: "Record Yudane Verification",
-  description:
-    "Record deterministic OSDK SHA-256, vendor pin integrity, zero-.sh/.mjs hygiene, and G7 local-only verification.",
-  primaryKeyOption: "userInput",
+  description: "Records a structural safety verification confirming consent-boundary, content-free, k-anonymity, and degeneration-series invariants.",
+  status: "active",
   parameterConfiguration: {
-    verificationId: { customParameterType: "string", required: true },
-    packageId: { customParameterType: "string", required: true },
-    version: { customParameterType: "string", required: true },
-    executionPlane: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_PLANES),
-    },
-    sdkSha256: { customParameterType: "string", required: true },
-    runtimePinSha256: { customParameterType: "string", required: true },
-    consentCssSha256: { customParameterType: "string", required: true },
-    cljsTextPinSha256: { customParameterType: "string", required: true },
-    cljkSuitesPassed: { customParameterType: "integer", required: true },
-    zeroShellAndMjsVerified: { customParameterType: "boolean", required: true },
-    egressPermitted: { customParameterType: "boolean", required: true },
-    noServerKeyVerified: { customParameterType: "boolean", required: true },
-    dryRunVerified: { customParameterType: "boolean", required: true },
-    executionMode: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(EXECUTION_MODES),
-    },
-    validationDigest: { customParameterType: "string", required: true },
-    status: {
-      customParameterType: "string",
-      required: true,
-      allowedValues: oneOf(OPERATION_STATUSES),
-    },
-    verifiedAt: { customParameterType: "timestamp", required: true },
+    verificationId: reqStr(),
+    buildDigest: reqStr(),
+    consentCheckPassed: reqBool(),
+    contentFreeCheckPassed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });

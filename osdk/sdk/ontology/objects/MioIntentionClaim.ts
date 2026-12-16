@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IntentionOffer } from './IntentionOffer.js';
+import type { IntentionLedgerTx } from './IntentionLedgerTx.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,35 @@ import type {
 
 export namespace MioIntentionClaim {
   export type PropertyKeys =
-    | 'additionality'
-    | 'baselineMethod'
+    | 'canonicalTargetId'
     | 'claimId'
-    | 'cohortSize'
-    | 'doubleCountKey'
-    | 'dryRunVerified'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'flowClass'
-    | 'leakage'
-    | 'measurementSource'
-    | 'name'
-    | 'offerId'
-    | 'offerVerdict'
-    | 'orderDeltaKwh'
-    | 'preparedAt'
-    | 'sourceActor'
-    | 'status'
+    | 'expiresAt'
+    | 'governanceStatus'
+    | 'issuedAt'
+    | 'memberRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revoked'
+    | 'revokedAt'
+    | 'scope'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly offer: $SingleLinkAccessor<IntentionOffer>;
+    readonly authorizedOffers: IntentionOffer.ObjectSet;
+    readonly transactions: IntentionLedgerTx.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Additionality'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly additionality: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'BaselineMethod'
-     */
-    readonly baselineMethod: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,21 +56,9 @@ export namespace MioIntentionClaim {
     /**
      *   property status: active
      *
-     *   display name: 'CohortSize'
+     *   display name: 'CreatedAt'
      */
-    readonly cohortSize: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DoubleCountKey'
-     */
-    readonly doubleCountKey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -93,63 +74,63 @@ export namespace MioIntentionClaim {
     /**
      *   property status: active
      *
-     *   display name: 'FlowClass'
+     *   display name: 'ExpiresAt'
      */
-    readonly flowClass: $PropType['string'] | undefined;
+    readonly expiresAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Leakage'
+     *   display name: 'GovernanceStatus'
      */
-    readonly leakage: $PropType['double'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementSource'
+     *   display name: 'IssuedAt'
      */
-    readonly measurementSource: $PropType['string'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Name'
+     *   display name: 'MemberRef'
      */
-    readonly name: $PropType['string'] | undefined;
+    readonly memberRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfferId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly offerId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfferVerdict'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly offerVerdict: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderDeltaKwh'
+     *   display name: 'Revoked'
      */
-    readonly orderDeltaKwh: $PropType['double'] | undefined;
+    readonly revoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PreparedAt'
+     *   display name: 'RevokedAt'
      */
-    readonly preparedAt: $PropType['timestamp'] | undefined;
+    readonly revokedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceActor'
+     *   display name: 'Scope'
      */
-    readonly sourceActor: $PropType['string'] | undefined;
+    readonly scope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -186,7 +167,7 @@ export interface MioIntentionClaim extends $ObjectTypeDefinition {
     strictProps: MioIntentionClaim.StrictProps;
     requiredProps: 'claimId';
     apiName: 'MioIntentionClaim';
-    description: undefined;
+    description: 'A member-signed, scoped, expiring, revocable capability claim that authorizes intention entry into the yudane membrane.';
     displayName: 'Mio Intention Claim';
     icon: {
       type: 'blueprint';
@@ -194,10 +175,15 @@ export interface MioIntentionClaim extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      offer: $ObjectMetadata.Link<IntentionOffer, false>;
+      authorizedOffers: $ObjectMetadata.Link<IntentionOffer, true>;
+      transactions: $ObjectMetadata.Link<IntentionLedgerTx, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'claimId';
@@ -206,15 +192,9 @@ export interface MioIntentionClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Additionality'
+       *   display name: 'CanonicalTargetId'
        */
-      additionality: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BaselineMethod'
-       */
-      baselineMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,21 +204,9 @@ export interface MioIntentionClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CohortSize'
+       *   display name: 'CreatedAt'
        */
-      cohortSize: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DoubleCountKey'
-       */
-      doubleCountKey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -254,63 +222,63 @@ export interface MioIntentionClaim extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowClass'
+       *   display name: 'ExpiresAt'
        */
-      flowClass: $PropertyDef<'string', 'nullable', 'single'>;
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Leakage'
+       *   display name: 'GovernanceStatus'
        */
-      leakage: $PropertyDef<'double', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementSource'
+       *   display name: 'IssuedAt'
        */
-      measurementSource: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Name'
+       *   display name: 'MemberRef'
        */
-      name: $PropertyDef<'string', 'nullable', 'single'>;
+      memberRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfferId'
+       *   display name: 'OntologyVerificationState'
        */
-      offerId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfferVerdict'
+       *   display name: 'RepositoryAnchorId'
        */
-      offerVerdict: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderDeltaKwh'
+       *   display name: 'Revoked'
        */
-      orderDeltaKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      revoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PreparedAt'
+       *   display name: 'RevokedAt'
        */
-      preparedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceActor'
+       *   display name: 'Scope'
        */
-      sourceActor: $PropertyDef<'string', 'nullable', 'single'>;
+      scope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -320,7 +288,7 @@ export interface MioIntentionClaim extends $ObjectTypeDefinition {
     };
     rid: 'ri.MioIntentionClaim';
     status: 'ACTIVE';
-    titleProperty: 'name';
+    titleProperty: 'claimId';
     type: 'object';
     visibility: undefined;
   };
