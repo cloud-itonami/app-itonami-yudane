@@ -8,13 +8,15 @@ export {
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export {} from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
+  RepositoryAnchor,
   IntentClassAggregate,
   IntentionLedgerTx,
   IntentionOffer,
   MioIntentionClaim,
+  SekaiShushuDomain,
   YudaneBuildVerification,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

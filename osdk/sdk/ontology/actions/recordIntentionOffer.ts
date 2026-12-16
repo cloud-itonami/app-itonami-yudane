@@ -17,41 +17,41 @@ export namespace recordIntentionOffer {
       nullable: false;
       type: 'string';
     };
-    bestUse: {
-      displayName: 'BestUse';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     capabilityRef: {
       displayName: 'CapabilityRef';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     capExpiryH: {
       displayName: 'CapExpiryH';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    claimId: {
+      displayName: 'ClaimId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     cohortSize: {
       displayName: 'CohortSize';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
-    dryRunVerified: {
-      displayName: 'DryRunVerified';
+    createdAt: {
+      displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
-    };
-    effectiveFlexKwh: {
-      displayName: 'EffectiveFlexKwh';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -61,6 +61,12 @@ export namespace recordIntentionOffer {
     };
     executionMode: {
       displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,59 +83,29 @@ export namespace recordIntentionOffer {
       nullable: false;
       type: 'string';
     };
-    note: {
-      displayName: 'Note';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     offerId: {
       displayName: 'OfferId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    rawFlexKwh: {
-      displayName: 'RawFlexKwh';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    reciprocal: {
-      displayName: 'Reciprocal';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'string';
     };
-    recordedAt: {
-      displayName: 'RecordedAt';
+    updatedAt: {
+      displayName: 'UpdatedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
-    };
-    route: {
-      displayName: 'Route';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    source: {
-      displayName: 'Source';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    sourcing: {
-      displayName: 'Sourcing';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -137,67 +113,59 @@ export namespace recordIntentionOffer {
       nullable: false;
       type: 'string';
     };
-    verdict: {
-      displayName: 'Verdict';
+    verificationId: {
+      displayName: 'VerificationId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
   };
 
   /**
-   * Record an aggregate, content-free cohort intention offer and enforce Yudane consent/k-anonymity/reciprocity gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).
+   * Records a new consent-bound intention offer linking an aggregate cohort signal to an energy variable.
    */
   export interface Params {
     readonly aggregateId: ActionParam.PrimitiveType<'string'>;
 
-    readonly bestUse: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly capabilityRef: ActionParam.PrimitiveType<'string'>;
+    readonly capabilityRef?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly capExpiryH: ActionParam.PrimitiveType<'double'>;
+    readonly capExpiryH?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly cohortSize: ActionParam.PrimitiveType<'integer'>;
+    readonly claimId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly dryRunVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly cohortSize?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly effectiveFlexKwh: ActionParam.PrimitiveType<'double'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
     readonly intentClass: ActionParam.PrimitiveType<'string'>;
 
     readonly name: ActionParam.PrimitiveType<'string'>;
 
-    readonly note: ActionParam.PrimitiveType<'string'>;
-
     readonly offerId: ActionParam.PrimitiveType<'string'>;
 
-    readonly rawFlexKwh: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reciprocal: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly route: ActionParam.PrimitiveType<'string'>;
-
-    readonly source: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourcing: ActionParam.PrimitiveType<'string'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verdict: ActionParam.PrimitiveType<'string'>;
+    readonly verificationId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record an aggregate, content-free cohort intention offer and enforce Yudane consent/k-anonymity/reciprocity gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).
+     * Records a new consent-bound intention offer linking an aggregate cohort signal to an energy variable.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordIntentionOffer.Params,
@@ -212,34 +180,35 @@ export namespace recordIntentionOffer {
 }
 
 /**
- * Record an aggregate, content-free cohort intention offer and enforce Yudane consent/k-anonymity/reciprocity gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).
+ * Records a new consent-bound intention offer linking an aggregate cohort signal to an energy variable.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} aggregateId
- * @param {ActionParam.PrimitiveType<"string">} bestUse
- * @param {ActionParam.PrimitiveType<"string">} capabilityRef
- * @param {ActionParam.PrimitiveType<"double">} capExpiryH
- * @param {ActionParam.PrimitiveType<"integer">} cohortSize
- * @param {ActionParam.PrimitiveType<"boolean">} dryRunVerified
- * @param {ActionParam.PrimitiveType<"double">} effectiveFlexKwh
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [capabilityRef]
+ * @param {ActionParam.PrimitiveType<"double">} [capExpiryH]
+ * @param {ActionParam.PrimitiveType<"string">} [claimId]
+ * @param {ActionParam.PrimitiveType<"integer">} [cohortSize]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} intentClass
  * @param {ActionParam.PrimitiveType<"string">} name
- * @param {ActionParam.PrimitiveType<"string">} note
  * @param {ActionParam.PrimitiveType<"string">} offerId
- * @param {ActionParam.PrimitiveType<"double">} rawFlexKwh
- * @param {ActionParam.PrimitiveType<"boolean">} reciprocal
- * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
- * @param {ActionParam.PrimitiveType<"string">} route
- * @param {ActionParam.PrimitiveType<"string">} source
- * @param {ActionParam.PrimitiveType<"string">} sourcing
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} verdict
+ * @param {ActionParam.PrimitiveType<"string">} [verificationId]
  */
 export interface recordIntentionOffer extends ActionDefinition<recordIntentionOffer.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordIntentionOffer';
-    description: 'Record an aggregate, content-free cohort intention offer and enforce Yudane consent/k-anonymity/reciprocity gates G1-G7 (VALIDATE_ONLY -> VALIDATE_AND_EXECUTE).';
+    description: 'Records a new consent-bound intention offer linking an aggregate cohort signal to an energy variable.';
     displayName: 'Record Intention Offer';
     modifiedEntities: {
       IntentionOffer: {

@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { IntentionOffer } from './IntentionOffer.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,51 +17,64 @@ import type {
 
 export namespace YudaneBuildVerification {
   export type PropertyKeys =
-    | 'cljkSuitesPassed'
-    | 'cljsTextPinSha256'
-    | 'consentCssSha256'
-    | 'dryRunVerified'
+    | 'buildDigest'
+    | 'canonicalTargetId'
+    | 'consentCheckPassed'
+    | 'contentFreeCheckPassed'
+    | 'createdAt'
+    | 'degenerationCheckPassed'
     | 'egressPermitted'
     | 'executionMode'
-    | 'executionPlane'
-    | 'noServerKeyVerified'
-    | 'packageId'
-    | 'runtimePinSha256'
-    | 'sdkSha256'
-    | 'status'
+    | 'governanceStatus'
+    | 'kAnonymityCheckPassed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'updatedAt'
     | 'validationDigest'
-    | 'verificationId'
-    | 'verifiedAt'
-    | 'version'
-    | 'zeroShellAndMjsVerified';
+    | 'verdict'
+    | 'verificationId';
 
-  export type Links = {};
+  export interface Links {
+    readonly verifiedOffers: IntentionOffer.ObjectSet;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CljkSuitesPassed'
+     *   display name: 'BuildDigest'
      */
-    readonly cljkSuitesPassed: $PropType['integer'] | undefined;
+    readonly buildDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CljsTextPinSha256'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cljsTextPinSha256: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentCssSha256'
+     *   display name: 'ConsentCheckPassed'
      */
-    readonly consentCssSha256: $PropType['string'] | undefined;
+    readonly consentCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DryRunVerified'
+     *   display name: 'ContentFreeCheckPassed'
      */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly contentFreeCheckPassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DegenerationCheckPassed'
+     */
+    readonly degenerationCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -76,39 +90,33 @@ export namespace YudaneBuildVerification {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionPlane'
+     *   display name: 'GovernanceStatus'
      */
-    readonly executionPlane: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoServerKeyVerified'
+     *   display name: 'KAnonymityCheckPassed'
      */
-    readonly noServerKeyVerified: $PropType['boolean'] | undefined;
+    readonly kAnonymityCheckPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackageId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly packageId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimePinSha256'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runtimePinSha256: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SdkSha256'
+     *   display name: 'UpdatedAt'
      */
-    readonly sdkSha256: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -118,27 +126,15 @@ export namespace YudaneBuildVerification {
     /**
      *   property status: active
      *
+     *   display name: 'Verdict'
+     */
+    readonly verdict: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'VerificationId'
      */
     readonly verificationId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'VerifiedAt'
-     */
-    readonly verifiedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ZeroShellAndMjsVerified'
-     */
-    readonly zeroShellAndMjsVerified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -169,7 +165,7 @@ export interface YudaneBuildVerification extends $ObjectTypeDefinition {
     strictProps: YudaneBuildVerification.StrictProps;
     requiredProps: 'verificationId';
     apiName: 'YudaneBuildVerification';
-    description: undefined;
+    description: "A verification record confirming that a build artifact satisfies yudane's structural safety invariants.";
     displayName: 'Yudane Build Verification';
     icon: {
       type: 'blueprint';
@@ -177,9 +173,15 @@ export interface YudaneBuildVerification extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      verifiedOffers: $ObjectMetadata.Link<IntentionOffer, true>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'verificationId';
     primaryKeyType: 'string';
@@ -187,27 +189,39 @@ export interface YudaneBuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CljkSuitesPassed'
+       *   display name: 'BuildDigest'
        */
-      cljkSuitesPassed: $PropertyDef<'integer', 'nullable', 'single'>;
+      buildDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CljsTextPinSha256'
+       *   display name: 'CanonicalTargetId'
        */
-      cljsTextPinSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentCssSha256'
+       *   display name: 'ConsentCheckPassed'
        */
-      consentCssSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      consentCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DryRunVerified'
+       *   display name: 'ContentFreeCheckPassed'
        */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      contentFreeCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DegenerationCheckPassed'
+       */
+      degenerationCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,39 +237,33 @@ export interface YudaneBuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionPlane'
+       *   display name: 'GovernanceStatus'
        */
-      executionPlane: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoServerKeyVerified'
+       *   display name: 'KAnonymityCheckPassed'
        */
-      noServerKeyVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      kAnonymityCheckPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackageId'
+       *   display name: 'OntologyVerificationState'
        */
-      packageId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimePinSha256'
+       *   display name: 'RepositoryAnchorId'
        */
-      runtimePinSha256: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SdkSha256'
+       *   display name: 'UpdatedAt'
        */
-      sdkSha256: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,31 +273,19 @@ export interface YudaneBuildVerification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Verdict'
+       */
+      verdict: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'VerificationId'
        */
       verificationId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VerifiedAt'
-       */
-      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ZeroShellAndMjsVerified'
-       */
-      zeroShellAndMjsVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.YudaneBuildVerification';
     status: 'ACTIVE';
-    titleProperty: 'packageId';
+    titleProperty: 'verificationId';
     type: 'object';
     visibility: undefined;
   };

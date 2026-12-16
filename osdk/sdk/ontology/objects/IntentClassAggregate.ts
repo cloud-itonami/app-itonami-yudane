@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IntentionOffer } from './IntentionOffer.js';
+import type { IntentionLedgerTx } from './IntentionLedgerTx.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +19,25 @@ import type {
 export namespace IntentClassAggregate {
   export type PropertyKeys =
     | 'aggregateId'
-    | 'bestUse'
-    | 'computedAt'
-    | 'consentedCount'
-    | 'consentedFlexKwh'
-    | 'coverageGap'
-    | 'dryRunVerified'
+    | 'canonicalTargetId'
+    | 'cohortCount'
+    | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'intentClass'
-    | 'offerCount'
-    | 'refusedCount'
-    | 'status'
-    | 'targetOfferCount'
+    | 'governanceStatus'
+    | 'intentClassName'
+    | 'kAnonymityFloor'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'reciprocityRate'
+    | 'repositoryAnchorId'
+    | 'totalFlexKwh'
+    | 'txId'
+    | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly affectingTx: $SingleLinkAccessor<IntentionLedgerTx>;
     readonly offers: IntentionOffer.ObjectSet;
   }
 
@@ -47,39 +51,21 @@ export namespace IntentClassAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'BestUse'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bestUse: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComputedAt'
+     *   display name: 'CohortCount'
      */
-    readonly computedAt: $PropType['timestamp'] | undefined;
+    readonly cohortCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentedCount'
+     *   display name: 'CreatedAt'
      */
-    readonly consentedCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConsentedFlexKwh'
-     */
-    readonly consentedFlexKwh: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageGap'
-     */
-    readonly coverageGap: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DryRunVerified'
-     */
-    readonly dryRunVerified: $PropType['boolean'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -95,33 +81,63 @@ export namespace IntentClassAggregate {
     /**
      *   property status: active
      *
-     *   display name: 'IntentClass'
+     *   display name: 'GovernanceStatus'
      */
-    readonly intentClass: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfferCount'
+     *   display name: 'IntentClassName'
      */
-    readonly offerCount: $PropType['integer'] | undefined;
+    readonly intentClassName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RefusedCount'
+     *   display name: 'KAnonymityFloor'
      */
-    readonly refusedCount: $PropType['integer'] | undefined;
+    readonly kAnonymityFloor: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'LastUpdated'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetOfferCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetOfferCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReciprocityRate'
+     */
+    readonly reciprocityRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalFlexKwh'
+     */
+    readonly totalFlexKwh: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TxId'
+     */
+    readonly txId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -158,7 +174,7 @@ export interface IntentClassAggregate extends $ObjectTypeDefinition {
     strictProps: IntentClassAggregate.StrictProps;
     requiredProps: 'aggregateId';
     apiName: 'IntentClassAggregate';
-    description: undefined;
+    description: 'A k-anonymous cohort aggregate of member intentions within a single intent class, enforcing the minimum cohort floor.';
     displayName: 'Intent Class Aggregate';
     icon: {
       type: 'blueprint';
@@ -166,9 +182,14 @@ export interface IntentClassAggregate extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
+      affectingTx: $ObjectMetadata.Link<IntentionLedgerTx, false>;
       offers: $ObjectMetadata.Link<IntentionOffer, true>;
     };
     pluralDisplayName: '';
@@ -184,39 +205,21 @@ export interface IntentClassAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BestUse'
+       *   display name: 'CanonicalTargetId'
        */
-      bestUse: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComputedAt'
+       *   display name: 'CohortCount'
        */
-      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      cohortCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentedCount'
+       *   display name: 'CreatedAt'
        */
-      consentedCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConsentedFlexKwh'
-       */
-      consentedFlexKwh: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageGap'
-       */
-      coverageGap: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DryRunVerified'
-       */
-      dryRunVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,33 +235,63 @@ export interface IntentClassAggregate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntentClass'
+       *   display name: 'GovernanceStatus'
        */
-      intentClass: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfferCount'
+       *   display name: 'IntentClassName'
        */
-      offerCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      intentClassName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RefusedCount'
+       *   display name: 'KAnonymityFloor'
        */
-      refusedCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      kAnonymityFloor: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'LastUpdated'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetOfferCount'
+       *   display name: 'OntologyVerificationState'
        */
-      targetOfferCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReciprocityRate'
+       */
+      reciprocityRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalFlexKwh'
+       */
+      totalFlexKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TxId'
+       */
+      txId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -268,7 +301,7 @@ export interface IntentClassAggregate extends $ObjectTypeDefinition {
     };
     rid: 'ri.IntentClassAggregate';
     status: 'ACTIVE';
-    titleProperty: 'intentClass';
+    titleProperty: 'aggregateId';
     type: 'object';
     visibility: undefined;
   };
