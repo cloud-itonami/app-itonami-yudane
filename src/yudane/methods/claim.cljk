@@ -8,7 +8,8 @@
 
   PRIVACY-PRESERVING SEAM: only CONSENTED offers emit claims, and the claim carries
   only the aggregate (cohort/flex) — never per-person data (content-free, G2)."
-  (:require [yudane.methods.analyze :as a]))
+  (:require [yudane.methods.analyze :as a]
+            [yudane.methods.revocation :as r]))
 
 (defn claims
   "yudane analysis → vector of 澪 mio flow-improvement claim maps (one per CONSENTED
@@ -30,6 +31,13 @@
                 :leakage 0.1}))))
 
 (defn from-offers
-  "Convenience: offers → claims (runs analyze)."
+  "Convenience: offers → claims (runs analyze). It does not know the ledger: pass offers
+  through `yudane.methods.revocation/apply-withdrawals` first when a ledger exists."
   [offers]
   (claims (a/analyze offers)))
+
+(defn from-ledger
+  "offers + the ledger's transactions → claims. An offer whose capability was withdrawn in
+  the ledger emits nothing, also when the offer itself still looks consented."
+  [offers txs]
+  (from-offers (r/apply-withdrawals offers (r/withdrawn-digests txs))))

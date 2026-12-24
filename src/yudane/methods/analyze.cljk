@@ -15,7 +15,8 @@
 
   Hard invariants (proven by tests):
     G1  consent-bound — no capability ⇒ nothing is read (:refused-no-capability); an
-        expired capability is refused (the revocable leash).
+        expired capability is refused (the revocable leash); a withdrawn one is refused
+        first of all (:refused-withdrawn), whatever else the offer says.
     G2  content-free / no-person — a cohort below the k-anonymity floor is refused (an
         individual could be identified); no :yudane.person/* / :score / :denunciation /
         :surveil attribute exists (the surveillance degeneration series is unrepresentable).
@@ -36,9 +37,11 @@
 
 (defn verdict
   "The consent verdict for an offer. Order of refusal is meaningful — the absence of a
-  capability is checked before its expiry, and privacy (k-anonymity) is its own gate."
+  capability is checked before its expiry, and privacy (k-anonymity) is its own gate.
+  Withdrawal comes first: `:withdrawn` on the offer refuses it on any value but nil/false."
   [offer]
   (cond
+    (:withdrawn offer)                           :refused-withdrawn
     (str/blank? (str (:capability offer)))      :refused-no-capability
     (<= (double (or (:cap-expiry-h offer) 0)) 0) :refused-expired
     (not (:reciprocal offer))                    :refused-not-reciprocal
@@ -181,7 +184,7 @@
                (for [c cov]
                  (str "| " (name (get c "intent_class")) " | " (get c "have")
                       " | " (get c "target") " | " (get c "gap") " |")))
-     "\n\n_verdict → consented (→ :flex-offer to tawami/mio) · refused-no-capability · "
+     "\n\n_verdict → consented (→ :flex-offer to tawami/mio) · refused-withdrawn · refused-no-capability · "
      "refused-expired · refused-not-reciprocal · refused-below-k-anon. Consent is "
      "member-signed + revocable; the cohort floor keeps every offer non-identifying._\n")))
 

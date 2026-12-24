@@ -18,7 +18,7 @@ to touch. yudane's design puts the danger off the table **structurally**, not by
 
 ```
 verdict:  consented            (capability present + unexpired + reciprocal + cohort ≥ 5)
-          refused-no-capability / refused-expired / refused-not-reciprocal / refused-below-k-anon
+          refused-withdrawn / refused-no-capability / refused-expired / refused-not-reciprocal / refused-below-k-anon
 consented ⇒ aggregate flex offer crosses to tawami/mio;  else nothing.
 ```
 
@@ -38,8 +38,8 @@ consented ⇒ aggregate flex offer crosses to tawami/mio;  else nothing.
 ```bash
 pnpm install --frozen-lockfile
 pnpm run check                                               # check:sdk + tsc + osdk validate + tests
-pnpm run test:cljk                                           # run all 5 .cljk suites via kbb
-node scripts/run-tests.mts --runner bb-staged                # run all 5 .cljk suites via staged bb
+pnpm run test:cljk                                           # run all 6 suites via kbb
+node scripts/run-tests.mts --runner bb-staged                # run all 6 suites via staged bb
 pnpm --dir app run test                                      # build ClojureScript domain + 6 local-only checks
 node app/scripts/android-apk.mts --dry-run --json            # plan Android APK build without signing
 ```

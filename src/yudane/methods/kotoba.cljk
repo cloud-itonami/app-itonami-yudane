@@ -47,6 +47,11 @@
   (let [b (.digest (java.security.MessageDigest/getInstance "SHA-256") (.getBytes s "UTF-8"))]
     (apply str (map #(format "%02x" (bit-and (int %) 0xff)) b))))
 
+(defn text-digest
+  "SHA-256 (hex) of a text. The ledger stores this for a capability, never the capability."
+  [s]
+  (sha256-hex (str s)))
+
 (defn tx-cid
   ([datoms] (tx-cid datoms ""))
   ([datoms prev-cid] (str "b" (sha256-hex (canonical datoms prev-cid)))))

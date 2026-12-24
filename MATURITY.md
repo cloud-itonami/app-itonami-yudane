@@ -39,7 +39,9 @@ an expired capability is refused (revocable leash); a non-reciprocal offer is re
       a 澪 mio flow-improvement claim (the suite seam)
 - [ ] real revocable-leash capability verification (CACAO, member-signed; ibuki pattern)
       replacing the seed's opaque capability reference
-- [ ] consent revocation path + expiry sweep
+- [x] consent withdrawal path (AWAI-4186) — a `:withdrawal` row stops the offer in the same beat, stays in
+      force on later beats, and marks each earlier consent in the ledger `:superseded`
+- [ ] expiry sweep
 - [x] fleet registration (heartbeat cell in cell-runner cells.edn) — LANDED 2026-06-21
 
 ## Negative space (must stay absent — the degeneration series)
