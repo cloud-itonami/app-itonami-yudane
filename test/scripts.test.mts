@@ -21,7 +21,7 @@ const repoRoot = resolve(import.meta.dirname, "..");
 test("scripts/run-tests.mts plans all 6 canonical suites in dry-run and plan-only modes", () => {
   const plan = planCljkTests({ dryRun: true, repoRoot });
   assert.equal(plan.mode, "dry-run");
-  assert.equal(plan.suiteCount, 5);
+  assert.equal(plan.suiteCount, 6);
   assert.equal(plan.classpath, "src:test");
   assert.deepEqual(
     plan.suites.map((s) => s.suite),
@@ -35,7 +35,7 @@ test("scripts/run-tests.mts plans all 6 canonical suites in dry-run and plan-onl
   const report = runCljkTests({ planOnly: true, repoRoot });
   assert.equal(report.ok, true);
   assert.equal(report.mode, "plan-only");
-  assert.equal(report.results.length, 5);
+  assert.equal(report.results.length, 6);
   assert.ok(report.results.every((r) => r.status === "planned"));
 });
 
@@ -57,7 +57,7 @@ test("scripts/run-tests.mts CLI supports --dry-run --json, --plan-only --json, a
     assert.equal(parsed.ok, true);
     assert.equal(parsed.mode, flag.slice(2));
     assert.equal(parsed.runner, "kbb");
-    assert.equal(parsed.suiteCount, 5);
+    assert.equal(parsed.suiteCount, 6);
     assert.deepEqual(
       parsed.suites.map((s) => s.suite),
       [...CLJK_TEST_SUITES],
@@ -67,7 +67,7 @@ test("scripts/run-tests.mts CLI supports --dry-run --json, --plan-only --json, a
   const staged = planCljkTests({ dryRun: true, runner: "bb-staged", repoRoot });
   assert.equal(staged.runner, "bb-staged");
   assert.equal(staged.kbbBin, "bb");
-  assert.equal(staged.suiteCount, 5);
+  assert.equal(staged.suiteCount, 6);
   assert.ok(staged.suites.every((s) => s.command === "bb" && s.args[2].endsWith(".cljc")));
 });
 
