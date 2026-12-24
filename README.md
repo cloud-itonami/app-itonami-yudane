@@ -18,7 +18,7 @@ to touch. yudane's design puts the danger off the table **structurally**, not by
 
 ```
 verdict:  consented            (capability present + unexpired + reciprocal + cohort ≥ 5)
-          refused-no-capability / refused-expired / refused-not-reciprocal / refused-below-k-anon
+          refused-withdrawn / refused-no-capability / refused-expired / refused-not-reciprocal / refused-below-k-anon
 consented ⇒ aggregate flex offer crosses to tawami/mio;  else nothing.
 ```
 

@@ -18,7 +18,7 @@ import {
 
 const repoRoot = resolve(import.meta.dirname, "..");
 
-test("scripts/run-tests.mts plans all 5 canonical .cljk suites in dry-run and plan-only modes", () => {
+test("scripts/run-tests.mts plans all 6 canonical suites in dry-run and plan-only modes", () => {
   const plan = planCljkTests({ dryRun: true, repoRoot });
   assert.equal(plan.mode, "dry-run");
   assert.equal(plan.suiteCount, 5);

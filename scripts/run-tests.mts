@@ -10,6 +10,7 @@ export const CLJK_TEST_SUITES = [
   "test/yudane/methods/test_kotoba.cljk",
   "test/yudane/methods/test_autorun.cljk",
   "test/yudane/methods/test_claim.cljk",
+  "test/yudane/methods/test_revocation.cljc",
 ] as const;
 
 export type CljkTestSuite = (typeof CLJK_TEST_SUITES)[number];
@@ -154,7 +155,7 @@ function stageCljkAsCljc(repoRoot: string): string {
         const full = join(dir, entry.name);
         if (entry.isDirectory()) {
           walk(full);
-        } else if (entry.name.endsWith(".cljk")) {
+        } else if (/\.clj[ck]$/.test(entry.name)) {
           const rel = relative(repoRoot, full).replace(/\.cljk$/, ".cljc");
           const dest = join(stageRoot, rel);
           mkdirSync(dirname(dest), { recursive: true });

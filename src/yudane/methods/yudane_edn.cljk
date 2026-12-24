@@ -37,7 +37,7 @@
   (and (vector? rows) (seq rows) (map? (first rows)) (contains? (first rows) :db/id)))
 
 (defn classify
-  "Split the flat seed vector by :type. Returns {:offers [...]}. Tolerant of both the
+  "Split the flat seed vector by :type. Returns {:offers [...] :withdrawals [...]}. Tolerant of both the
   legacy flat bare-keyed vector AND the tx-data (per-row entity, :yudane.offer/*
   namespaced, :db/id-bearing) shape seed.edn now uses — tx-data rows are reconstituted
   back to bare :type/:id/:cohort-size/... maps first, so every downstream (:type %),
@@ -46,7 +46,8 @@
   unchanged."
   [rows]
   (let [rows (if (tx-data-rows? rows) (map reconstitute-entity rows) rows)]
-    {:offers (vec (filter #(= (:type %) :offer) rows))}))
+    {:offers (vec (filter #(= (:type %) :offer) rows))
+     :withdrawals (vec (filter #(= (:type %) :withdrawal) rows))}))
 
 (defn offers [path]
   #?(:clj (:offers (classify (load-edn path)))
